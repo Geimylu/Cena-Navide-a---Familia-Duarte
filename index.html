@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <meta name="description" content="Guía digital para la Cena Navideña de la Familia Duarte en casa de los abuelos: familias, vestimenta, itinerario flexible, juegos y playlist colaborativa." />
+  <title>Cena Navideña Familia Duarte</title>
+
+  <!-- Favicon minimalista en SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAF6F0'/%3E%3Cpath d='M16 5l2.2 6.8L25 14l-6.8 2.2L16 23l-2.2-6.8L7 14l6.8-2.2L16 5z' fill='none' stroke='%235B7364' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Tipografías suaves y legibles (con respaldo del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="inicio">
+
+  <!-- Capa suave de nieve navideña pastel -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       NAVEGACIÓN SUPERIOR COMPACTA Y FIJA
+       (Orden actualizado: Familias, Ropa, Itinerario, Juegos, Playlist)
+       ======================================================================== -->
+  <nav class="top-nav" id="topNav" aria-label="Accesos rápidos de la noche">
+    <div class="top-nav-inner">
+      <div class="nav-links-group">
+        <a class="nav-pill" href="#familias">Familias</a>
+        <a class="nav-pill" href="#ropa">Ropa</a>
+        <a class="nav-pill" href="#itinerario">Itinerario</a>
+        <a class="nav-pill" href="#juegos">Juegos</a>
+        <a class="nav-pill" href="#playlist">Playlist</a>
+      </div>
+
+      <div class="nav-controls">
+        <button
+          type="button"
+          class="nav-icon-btn music-toggle"
+          id="musicToggle"
+          aria-pressed="false"
+          aria-label="Activar música navideña suave de fondo"
+          title="Música navideña suave (Noche de Paz)"
+        >
+          <svg class="icon icon-sm music-icon-note" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l11-2v12" />
+            <circle cx="6.5" cy="18" r="2.5" />
+            <circle cx="17.5" cy="16" r="2.5" />
+          </svg>
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-icon-btn snow-toggle is-active"
+          id="snowToggle"
+          aria-pressed="true"
+          aria-label="Activar o pausar nieve navideña"
+          title="Activar o pausar nieve"
+        >
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v20" />
+            <path d="M2 12h20" />
+            <path d="M4.93 4.93l14.14 14.14" />
+            <path d="M19.07 4.93L4.93 19.07" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </nav>
+
+  <main class="page-container">
+
+    <!-- ======================================================================
+         1. PORTADA Y BIENVENIDA
+         ====================================================================== -->
+    <header class="hero">
+      <!-- Guirnalda sutil de lucecitas navideñas cálidas -->
+      <div class="fairy-lights" aria-hidden="true">
+        <span class="fairy-bulb is-gold" style="--b-delay: 0s;"></span>
+        <span class="fairy-bulb is-rose" style="--b-delay: 0.55s;"></span>
+        <span class="fairy-bulb is-cream" style="--b-delay: 1.1s;"></span>
+        <span class="fairy-bulb is-sage" style="--b-delay: 0.35s;"></span>
+        <span class="fairy-bulb is-gold" style="--b-delay: 0.9s;"></span>
+        <span class="fairy-bulb is-rose" style="--b-delay: 1.4s;"></span>
+        <span class="fairy-bulb is-cream" style="--b-delay: 0.2s;"></span>
+      </div>
+
+      <!-- Esferas navideñas colgantes (recortadas por separado) -->
+      <button type="button" class="ornament ornament-hero-left" data-sparkle aria-label="Tocar esfera navideña dorada">
+        <span class="ornament-cord" aria-hidden="true"></span>
+        <img src="img/stickers/esfera-dorada.png" alt="" decoding="async" />
+      </button>
+
+      <button type="button" class="ornament ornament-hero-right" data-sparkle aria-label="Tocar esfera navideña roja">
+        <span class="ornament-cord" aria-hidden="true"></span>
+        <img src="img/stickers/esfera-roja.png" alt="" decoding="async" />
+      </button>
+
+      <div class="hero-ornament hero-anim" style="--hero-delay: 0ms;" aria-hidden="true">
+        <span class="hero-ornament-line"></span>
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+          <path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" />
+        </svg>
+        <span class="hero-ornament-line"></span>
+      </div>
+
+      <div class="hero-anim" style="--hero-delay: 60ms;">
+        <span class="hero-badge">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5.5 9.5V20h13V9.5" />
+            <path d="M10 20v-5.5h4V20" />
+          </svg>
+          Casa de los abuelos · Guía familiar
+        </span>
+      </div>
+
+      <h1 class="hero-title hero-anim" style="--hero-delay: 110ms;">
+        Cena Navideña
+        <em>Familia Duarte</em>
+      </h1>
+
+      <!-- Foto principal familiar + sticker tierno de Miffy con arbolito -->
+      <div class="hero-media-wrap hero-anim" style="--hero-delay: 170ms;">
+        <figure class="photo-card hero-photo-frame">
+          <button
+            type="button"
+            class="photo-trigger"
+            data-lightbox-index="0"
+            aria-label="Ver foto familiar en grande"
+          >
+            <img
+              src="img/fotos/familia-portada.jpg"
+              alt="Familia Duarte celebrando juntos con sus poleras navideñas personalizadas"
+              decoding="async"
+            />
+            <span class="photo-zoom-pill" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+                <path d="M11 8v6" />
+                <path d="M8 11h6" />
+              </svg>
+              Ver grande
+            </span>
+          </button>
+          <figcaption class="photo-caption">
+            <span><strong>Nuestra familia reunida</strong> · Listos para otra noche inolvidable</span>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="sticker sticker-miffy" data-sparkle aria-label="Sticker navideño de Miffy con arbolito">
+          <img src="img/stickers/sticker-miffy.png" alt="" decoding="async" />
+        </button>
+      </div>
+
+      <p class="hero-welcome hero-anim" style="--hero-delay: 230ms;">
+        ¡Qué alegría volver a juntarnos! Aquí tienen una guía sencilla con todo lo de nuestra noche:
+        qué ropa llevar, el orden sugerido de la velada, las reglas de los juegos y la playlist para cantar y bailar juntos.
+      </p>
+
+      <div class="flex-note hero-anim" style="--hero-delay: 280ms;" role="note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7.5V12l3 2" />
+        </svg>
+        <div>
+          <strong>Noche sin apuros:</strong> todos los horarios son <strong>referenciales y flexibles</strong>.
+          Lo más importante es disfrutar en familia y fluir tranquilos.
+        </div>
+      </div>
+
+      <div class="hero-quick-links hero-anim" style="--hero-delay: 330ms;">
+        <button type="button" class="btn-music-pill" id="heroMusicBtn" aria-pressed="false">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l11-2v12" />
+            <circle cx="6.5" cy="18" r="2.5" />
+            <circle cx="17.5" cy="16" r="2.5" />
+          </svg>
+          <span id="heroMusicText">Música navideña suave</span>
+        </button>
+
+        <a class="btn-ghost" href="#ropa">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.5 4L5 6.5 3 11l3.5 1.5L8 10v10h8V10l1.5 2.5L21 11l-2-4.5L15.5 4a3.5 3.5 0 0 1-7 0z" />
+          </svg>
+          Ver aviso de ropa
+        </a>
+
+        <a class="btn-ghost" href="#como-usar">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </svg>
+          Cómo usar
+        </a>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. FAMILIAS PARTICIPANTES
+         ====================================================================== -->
+    <section id="familias" class="section" aria-labelledby="titulo-familias">
+      <div class="section-header section-header-with-sticker" data-reveal>
+        <div>
+          <span class="section-eyebrow">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19" />
+              <circle cx="10" cy="7.5" r="3" />
+              <path d="M20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35" />
+              <path d="M15.5 4.7a3 3 0 0 1 0 5.6" />
+            </svg>
+            Quiénes nos reunimos
+          </span>
+          <h2 id="titulo-familias" class="section-title">Familias participantes</h2>
+          <p class="section-subtitle">Todos juntos en casa de los abuelos para celebrar esta Navidad.</p>
+        </div>
+
+        <button type="button" class="sticker sticker-inline sticker-saintseiya" data-sparkle aria-label="Sticker navideño armando el árbol">
+          <img src="img/stickers/sticker-saintseiya.png" alt="" loading="lazy" decoding="async" />
+        </button>
+      </div>
+
+      <div class="families-grid">
+        <article class="family-card is-host" data-reveal style="--delay: 40ms;">
+          <div class="family-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5.5 9.5V20h13V9.5" />
+              <path d="M12 16.5s-2.5-1.5-2.5-3.2a1.6 1.6 0 0 1 2.5-1.3 1.6 1.6 0 0 1 2.5 1.3c0 1.7-2.5 3.2-2.5 3.2z" />
+            </svg>
+          </div>
+          <div class="family-info">
+            <h3 class="family-name">Abuelos Duarte Rodríguez</h3>
+            <p class="family-sub">Mami Gloria y Papi Américo</p>
+            <span class="family-tag">Anfitriones</span>
+          </div>
+        </article>
+
+        <article class="family-card" data-reveal style="--delay: 100ms;">
+          <div class="family-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3z" />
+            </svg>
+          </div>
+          <div class="family-info">
+            <h3 class="family-name">Familia Duarte Camargo</h3>
+            <p class="family-sub">Invitados de la casa</p>
+          </div>
+        </article>
+
+        <article class="family-card" data-reveal style="--delay: 160ms;">
+          <div class="family-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3z" />
+            </svg>
+          </div>
+          <div class="family-info">
+            <h3 class="family-name">Familia Duarte Carhuamaca</h3>
+            <p class="family-sub">Invitados de la casa</p>
+          </div>
+        </article>
+
+        <article class="family-card" data-reveal style="--delay: 220ms;">
+          <div class="family-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3z" />
+            </svg>
+          </div>
+          <div class="family-info">
+            <h3 class="family-name">Familia Castillo Duarte</h3>
+            <p class="family-sub">Invitados de la casa</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. AVISO DE VESTIMENTA + FOTOS DE REFERENCIA (ANTES DEL ITINERARIO)
+         ====================================================================== -->
+    <section id="ropa" class="section" aria-labelledby="titulo-ropa">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.5 4L5 6.5 3 11l3.5 1.5L8 10v10h8V10l1.5 2.5L21 11l-2-4.5L15.5 4a3.5 3.5 0 0 1-7 0z" />
+          </svg>
+          Recordatorio importante antes de salir
+        </span>
+        <h2 id="titulo-ropa" class="section-title">Aviso de vestimenta</h2>
+        <p class="section-subtitle">Dos momentos distintos para estar lindos en las fotos y súper cómodos al jugar.</p>
+      </div>
+
+      <div class="dress-card has-corner-sticker" data-reveal>
+        <!-- Sticker tierno de Usagi navideño en la esquina superior derecha -->
+        <button type="button" class="sticker sticker-usagi" data-sparkle aria-label="Sticker navideño tierno con gorrito y regalo">
+          <img src="img/stickers/sticker-usagi.png" alt="" loading="lazy" decoding="async" />
+        </button>
+
+        <span class="dress-pill">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+          </svg>
+          No olvidar para esta noche
+        </span>
+
+        <div class="dress-blocks">
+          <article class="dress-item">
+            <div class="dress-item-head">
+              <div class="dress-item-icon is-sage" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M8.5 4L5 6.5 3 11l3.5 1.5L8 10v10h8V10l1.5 2.5L21 11l-2-4.5L15.5 4a3.5 3.5 0 0 1-7 0z" />
+                </svg>
+              </div>
+              <h3>Para las fotos y la cena</h3>
+            </div>
+            <p>
+              De preferencia llevar la <strong>polera navideña personalizada</strong> que mandamos a hacer
+              (negra con gnomos al frente y <em>DUARTE</em> en la manga), para salir combinados en las fotos en grupo y en la cena.
+            </p>
+          </article>
+
+          <article class="dress-item">
+            <div class="dress-item-head">
+              <div class="dress-item-icon is-rose" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M6 7h12l1 13H5L6 7z" />
+                  <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+                </svg>
+              </div>
+              <h3>Para el bloque de juegos</h3>
+            </div>
+            <p>
+              Traer <strong>ropa de cambio cómoda</strong>, que se pueda lavar o ensuciar sin problema, o
+              <strong>pijama</strong>. Después de las fotos y la cena nos cambiamos, sobre todo si entra el juego del globo con harina.
+            </p>
+          </article>
+        </div>
+
+        <!-- Galería real con la referencia de la polera navideña -->
+        <div class="polera-showcase">
+          <div class="polera-showcase-head">
+            <h3 class="polera-showcase-title">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <circle cx="9" cy="10" r="1.5" />
+                <path d="M21 15l-4.5-4.5L11 16l-2.5-2.5L3 19" />
+              </svg>
+              Referencia de nuestra polera navideña
+            </h3>
+            <p class="polera-showcase-hint">Toca una foto para ampliarla</p>
+          </div>
+
+          <div class="polera-gallery">
+            <figure class="photo-card" data-reveal style="--delay: 60ms;">
+              <button
+                type="button"
+                class="photo-trigger"
+                data-lightbox-index="1"
+                aria-label="Ampliar foto de referencia de la polera navideña en grupo"
+              >
+                <img
+                  src="img/fotos/polera-grupo.jpg"
+                  alt="Familia Duarte usando la polera navideña negra con gnomos al pecho y DUARTE en la manga"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-zoom-pill" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" />
+                    <path d="M11 8v6" />
+                    <path d="M8 11h6" />
+                  </svg>
+                  Ampliar
+                </span>
+              </button>
+              <figcaption class="photo-caption">
+                <span><strong>Vista en grupo</strong> · Así lucimos todos combinados con la polera</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card" data-reveal style="--delay: 140ms;">
+              <button
+                type="button"
+                class="photo-trigger"
+                data-lightbox-index="2"
+                aria-label="Ampliar detalle de cerca de la polera navideña junto a los abuelos"
+              >
+                <img
+                  src="img/fotos/polera-detalle.jpg"
+                  alt="Detalle cercano de la polera navideña con los abuelos Duarte Rodríguez mostrando los gnomos y la manga DUARTE"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-zoom-pill" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" />
+                    <path d="M11 8v6" />
+                    <path d="M8 11h6" />
+                  </svg>
+                  Ampliar
+                </span>
+              </button>
+              <figcaption class="photo-caption">
+                <span><strong>Detalle de cerca</strong> · Gnomos al pecho y manga <em>DUARTE</em></span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Sticker chibi Mitsuri (paleta rosado y salvia) en el rincón inferior -->
+          <button type="button" class="sticker sticker-mitsuri" data-sparkle aria-label="Sticker navideño chibi">
+            <img src="img/stickers/sticker-mitsuri.png" alt="" loading="lazy" decoding="async" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ITINERARIO FLEXIBLE
+         ====================================================================== -->
+    <section id="itinerario" class="section" aria-labelledby="titulo-itinerario">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          Orden sugerido · Sin horas rígidas
+        </span>
+        <h2 id="titulo-itinerario" class="section-title">Itinerario flexible</h2>
+        <p class="section-subtitle">Una guía ligera de cómo iremos pasando la noche, sin prisas ni relojes estrictos.</p>
+      </div>
+
+      <div class="timeline-card has-ornament" data-reveal>
+        <!-- Esfera verde colgando suavemente -->
+        <button type="button" class="ornament ornament-timeline" data-sparkle aria-label="Tocar esfera navideña verde">
+          <span class="ornament-cord" aria-hidden="true"></span>
+          <img src="img/stickers/esfera-verde.png" alt="" loading="lazy" decoding="async" />
+        </button>
+
+        <ol class="timeline">
+          <li class="timeline-item" data-reveal style="--delay: 40ms;">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <span class="timeline-time">Desde las 6:00 p. m.</span>
+            <h3 class="timeline-heading">Llegada y fotos en grupo</h3>
+            <p class="timeline-desc">
+              Sin hora de cierre. Aprovechamos que llegamos recién arreglados para tomarnos las fotos familiares,
+              idealmente con nuestra polera navideña personalizada.
+            </p>
+          </li>
+
+          <li class="timeline-item" data-reveal style="--delay: 90ms;">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <span class="timeline-time">Sin tiempo fijo</span>
+            <h3 class="timeline-heading">Previa de karaoke (KaraFun), baile y ayuda en cocina</h3>
+            <p class="timeline-desc">
+              Mientras se termina de preparar la cena, vamos apoyando en la cocina y entrando en ambiente al ritmo de la playlist
+              y cantando con <strong>KaraFun</strong> (la app pagada de karaoke que tendremos lista para todos).
+            </p>
+          </li>
+
+          <li class="timeline-item is-highlight" data-reveal style="--delay: 140ms;">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <span class="timeline-time">~8:00 p. m. (aprox.)</span>
+            <h3 class="timeline-heading">Cena en familia</h3>
+            <p class="timeline-desc">
+              Nos sentamos juntos a disfrutar la cena navideña, hacer el brindis y conversar con calma.
+            </p>
+          </li>
+
+          <li class="timeline-item" data-reveal style="--delay: 190ms;">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <span class="timeline-time">Pausa tranquila</span>
+            <h3 class="timeline-heading">Cambio de ropa</h3>
+            <p class="timeline-desc">
+              Después de cenar hacemos una pausa normal para cambiarnos a ropa cómoda, que se pueda lavar, o pijama.
+            </p>
+          </li>
+
+          <li class="timeline-item is-play" data-reveal style="--delay: 240ms;">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <span class="timeline-time">Sin hora de cierre</span>
+            <h3 class="timeline-heading">Bloque de juegos</h3>
+            <p class="timeline-desc">
+              Dinámicas en grupo para reírnos todos y cierre libre con postre, panetón, chocolate caliente y fotos espontáneas.
+            </p>
+          </li>
+        </ol>
+
+        <!-- Sticker Maestro Roshi navideño animando el cierre de la noche -->
+        <button type="button" class="sticker sticker-roshi" data-sparkle aria-label="Sticker navideño alegre">
+          <img src="img/stickers/sticker-roshi.png" alt="" loading="lazy" decoding="async" />
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. JUEGOS EN TARJETAS DESPLEGABLES (ACORDEÓN TÁCTIL)
+         ====================================================================== -->
+    <section id="juegos" class="section" aria-labelledby="titulo-juegos">
+      <div class="section-header section-header-with-sticker" data-reveal>
+        <div>
+          <span class="section-eyebrow">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3.5" />
+              <circle cx="9" cy="9" r="1" fill="currentColor" />
+              <circle cx="15" cy="9" r="1" fill="currentColor" />
+              <circle cx="12" cy="12" r="1" fill="currentColor" />
+              <circle cx="9" cy="15" r="1" fill="currentColor" />
+              <circle cx="15" cy="15" r="1" fill="currentColor" />
+            </svg>
+            Dinámicas en familia
+          </span>
+          <h2 id="titulo-juegos" class="section-title">Juegos de la noche</h2>
+          <p class="section-subtitle">Risas garantizadas para grandes y chicos.</p>
+        </div>
+
+        <button type="button" class="sticker sticker-inline sticker-minions" data-sparkle aria-label="Sticker navideño de Minions">
+          <img src="img/stickers/sticker-minions.png" alt="" loading="lazy" decoding="async" />
+        </button>
+      </div>
+
+      <!-- Cómo nos dividimos por equipos familiares -->
+      <div class="teams-card" data-reveal>
+        <div class="teams-card-head">
+          <span class="teams-badge">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19" />
+              <circle cx="10" cy="7.5" r="3" />
+              <path d="M20 19v-1.5a3.5 3.5 0 0 0-2.5-3.35" />
+              <path d="M15.5 4.7a3 3 0 0 1 0 5.6" />
+            </svg>
+            Competencia por familias
+          </span>
+        </div>
+        <p class="teams-intro">
+          Nos dividiremos por <strong>familias</strong> para competir en grupo. En los juegos individuales o por turnos,
+          <strong>cada familia elige a su representante</strong>.
+        </p>
+        <div class="teams-pills" aria-label="Equipos familiares">
+          <span class="team-pill">Familia Duarte Camargo</span>
+          <span class="team-pill">Familia Duarte Carhuamaca</span>
+          <span class="team-pill">Familia Castillo Duarte</span>
+        </div>
+        <div class="abuelos-note">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20s-6.5-4-6.5-8.8A3.8 3.8 0 0 1 12 8.4a3.8 3.8 0 0 1 6.5 2.8C18.5 16 12 20 12 20z" />
+          </svg>
+          <span>
+            <strong>Comodín especial — Mami Gloria y Papi Américo:</strong> como nuestros abuelos son dos, pueden
+            repartirse entre los grupos e <strong>ir cambiando de equipo cuando quieran</strong> para jugar con todos.
+          </span>
+        </div>
+      </div>
+
+      <div class="games-toolbar" data-reveal>
+        <p class="games-hint">Toca cualquier juego para ver o cerrar sus reglas.</p>
+        <button type="button" class="btn-toggle-all" id="toggleAllGames" aria-pressed="false">
+          Abrir todos
+        </button>
+      </div>
+
+      <div class="accordion-list" id="gamesAccordion">
+
+        <!-- Juego 1 -->
+        <article class="accordion-item" data-reveal style="--delay: 30ms;">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="juego-1">
+            <span class="game-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" />
+                <path d="M18 12a6 6 0 0 1-12 0" />
+                <path d="M12 18v3" />
+              </svg>
+            </span>
+            <span class="game-meta">
+              <span class="game-title">Adivina la canción ("Lee y Canta")</span>
+              <span class="game-tag">En grupo · Música y oído</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-panel" id="juego-1" role="region">
+            <div class="accordion-panel-inner">
+              <div class="game-body">
+                <p>
+                  Se lee en voz alta o se muestra un pedazo de la letra <strong>sin melodía</strong>.
+                  Gana quien reconozca la canción primero y la cante con el ritmo correcto.
+                </p>
+                <div class="game-tip is-karafun">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 18V6l11-2v12" />
+                    <circle cx="6.5" cy="18" r="2.5" />
+                    <circle cx="17.5" cy="16" r="2.5" />
+                  </svg>
+                  <span>
+                    <strong>Con KaraFun (app pagada):</strong> aprovecharemos nuestra suscripción de <strong>KaraFun</strong>
+                    para hacer dinámicas musicales, adivinar canciones y cantar en karaoke con pistas completas.
+                  </span>
+                </div>
+                <div class="game-tip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 18h6" />
+                    <path d="M10 21h4" />
+                    <path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0 0 12 3z" />
+                  </svg>
+                  <span><strong>Tip:</strong> si nadie la saca, se puede poner una pista de 2 segundos de audio como ayuda.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juego 2 -->
+        <article class="accordion-item" data-reveal style="--delay: 60ms;">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="juego-2">
+            <span class="game-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M6 5h12l-1.5 13.5a2 2 0 0 1-2 1.5h-5a2 2 0 0 1-2-1.5L6 5z" />
+                <path d="M5 5h14" />
+              </svg>
+            </span>
+            <span class="game-meta">
+              <span class="game-title">Traslado de vasos con globo</span>
+              <span class="game-tag">Destreza en mesa · Sin manos</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-panel" id="juego-2" role="region">
+            <div class="accordion-panel-inner">
+              <div class="game-body">
+                <p>
+                  Hay que inflar un globo dentro de un vaso descartable <strong>sin usar las manos</strong> para sujetarlo,
+                  levantarlo con la presión del globo y trasladarlo al otro lado de la mesa.
+                </p>
+                <div class="game-tip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                  </svg>
+                  <span><strong>Meta:</strong> lograr la mejor torre simple o apilado de 3 a 5 vasos.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juego 3 -->
+        <article class="accordion-item" data-reveal style="--delay: 90ms;">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="juego-3">
+            <span class="game-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M8.5 4L5 6.5 3 11l3.5 1.5L8 10v10h8V10l1.5 2.5L21 11l-2-4.5L15.5 4a3.5 3.5 0 0 1-7 0z" />
+              </svg>
+            </span>
+            <span class="game-meta">
+              <span class="game-title">Ponte el suéter / chompa sin que caiga el globo</span>
+              <span class="game-tag">Duelo 1 vs. 1 · Coordinación</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-panel" id="juego-3" role="region">
+            <div class="accordion-panel-inner">
+              <div class="game-body">
+                <p>
+                  Duelo <strong>1 vs. 1</strong>. Cada participante debe ponerse un suéter o chompa completo
+                  mientras mantiene su globo en el aire a puros toques, sin dejar que toque el piso.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juego 4 -->
+        <article class="accordion-item" data-reveal style="--delay: 120ms;">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="juego-4">
+            <span class="game-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" />
+                <path d="M4 4l16 16" />
+              </svg>
+            </span>
+            <span class="game-meta">
+              <span class="game-title">Pisa el vaso a ciegas</span>
+              <span class="game-tag">Carrera de 2 · Con guía de equipo</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-panel" id="juego-4" role="region">
+            <div class="accordion-panel-inner">
+              <div class="game-body">
+                <p>
+                  Carrera de <strong>2 personas con los ojos vendados</strong> en una zona despejada.
+                  Siguiendo únicamente las indicaciones de voz de su equipo, deben encontrar y aplastar su vaso primero.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juego 5 -->
+        <article class="accordion-item" data-reveal style="--delay: 150ms;">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="juego-5">
+            <span class="game-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <circle cx="9.2" cy="10" r="0.9" fill="currentColor" />
+                <circle cx="14.8" cy="10" r="0.9" fill="currentColor" />
+                <path d="M8.8 14.5c.9 1.3 2 2 3.2 2s2.3-.7 3.2-2" />
+              </svg>
+            </span>
+            <span class="game-meta">
+              <span class="game-title">La galleta en la frente</span>
+              <span class="game-tag">Risas aseguradas · Solo gestos</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-panel" id="juego-5" role="region">
+            <div class="accordion-panel-inner">
+              <div class="game-body">
+                <p>
+                  Se coloca una galleta redonda en la frente y el reto es bajarla hasta la boca
+                  usando <strong>solo gestos y músculos de la cara</strong>, sin tocarla con las manos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juego 6 -->
+        <article class="accordion-item is-special" data-reveal style="--delay: 180ms;">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="juego-6">
+            <span class="game-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 3a6.5 6.5 0 0 0-6.5 6.5c0 4 3 7.5 6.5 8.5 3.5-1 6.5-4.5 6.5-8.5A6.5 6.5 0 0 0 12 3z" />
+                <path d="M12 18v3" />
+                <path d="M10.5 18h3" />
+              </svg>
+            </span>
+            <span class="game-meta">
+              <span class="game-title">El globo con harina (Pregunta y pasa)</span>
+              <span class="game-tag">Para el final · Con ropa de cambio</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-panel" id="juego-6" role="region">
+            <div class="accordion-panel-inner">
+              <div class="game-body">
+                <p>
+                  Por turnos, cada participante responde una pregunta rápida para pasar el globo.
+                  El siguiente lo <strong>infla 2 a 3 veces</strong> antes de responder y pasar… ¡así hasta que explote!
+                </p>
+                <div class="game-tip is-alert">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4.5" />
+                    <path d="M12 16h.01" />
+                  </svg>
+                  <span><strong>Nota:</strong> dejarlo para el final, ya con la ropa de cambio puesta, o usar la alternativa con confeti.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juego 7 -->
+        <article class="accordion-item" data-reveal style="--delay: 210ms;">
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="juego-7">
+            <span class="game-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v7A2.5 2.5 0 0 1 17.5 17H11l-4.5 3v-3H6.5A2.5 2.5 0 0 1 4 14.5v-7z" />
+                <path d="M9 10.5h.01" />
+                <path d="M12 10.5h.01" />
+                <path d="M15 10.5h.01" />
+              </svg>
+            </span>
+            <span class="game-meta">
+              <span class="game-title">Charadas (Mímica)</span>
+              <span class="game-tag">1 minuto · Sin hablar ni sonidos</span>
+            </span>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="accordion-panel" id="juego-7" role="region">
+            <div class="accordion-panel-inner">
+              <div class="game-body">
+                <p>
+                  Actuar una palabra o película en <strong>1 minuto</strong> para que los demás adivinen,
+                  completamente sin hablar ni hacer sonidos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Cierre juguetón del bloque de juegos con Santa basquetbolista -->
+      <div class="games-footer-fun" data-reveal>
+        <p class="games-footer-text">¡A jugar sin miedo a reírnos, todos suman puntos en equipo!</p>
+        <button type="button" class="sticker sticker-santa-basket" data-sparkle aria-label="Sticker de Papá Noel jugando básquet">
+          <img src="img/stickers/sticker-santa-basket.png" alt="" loading="lazy" decoding="async" />
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. PLAYLIST COLABORATIVA PARA TODA LA NOCHE
+         ====================================================================== -->
+    <section id="playlist" class="section" aria-labelledby="titulo-playlist">
+      <div class="section-header" data-reveal>
+        <span class="section-eyebrow">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l11-2v12" />
+            <circle cx="6.5" cy="18" r="2.5" />
+            <circle cx="17.5" cy="16" r="2.5" />
+          </svg>
+          Previa, karaoke y baile
+        </span>
+        <h2 id="titulo-playlist" class="section-title">Playlist colaborativa</h2>
+        <p class="section-subtitle">Música para acompañar toda la noche y hecha entre todos.</p>
+      </div>
+
+      <div class="playlist-card has-playlist-ornaments" data-reveal>
+        <!-- Dos esferas recortadas por separado colgando en la tarjeta de Playlist -->
+        <button type="button" class="ornament ornament-playlist-left" data-sparkle aria-label="Tocar esfera navideña azul">
+          <span class="ornament-cord" aria-hidden="true"></span>
+          <img src="img/stickers/esfera-azul.png" alt="" loading="lazy" decoding="async" />
+        </button>
+
+        <button type="button" class="ornament ornament-playlist-right" data-sparkle aria-label="Tocar esfera navideña naranja">
+          <span class="ornament-cord" aria-hidden="true"></span>
+          <img src="img/stickers/esfera-naranja.png" alt="" loading="lazy" decoding="async" />
+        </button>
+
+        <p class="playlist-intro">
+          Esta es una <strong>playlist abierta y colaborativa</strong> para escuchar durante toda la noche:
+          previa en la cocina, baile y rondas de karaoke (¡además tendremos <strong>KaraFun</strong> pagado para cantar y jugar!).
+          Habrá <strong>varios gustos y estilos bien variados</strong> — navideñas, cultura general latina, bachata,
+          <strong>Reparto Cubano</strong> y los géneros de <strong>El Cuarteto de Nos</strong> (rock alternativo, pop rock y rap rock) —
+          <strong>¡y hasta tú puedes entrar y agregar más canciones!</strong>
+        </p>
+
+        <div class="vibe-chips" aria-label="Géneros y artistas incluidos">
+          <span class="vibe-chip">Navideñas</span>
+          <span class="vibe-chip">Cultura general latina</span>
+          <span class="vibe-chip">Romeo Santos</span>
+          <span class="vibe-chip">Rauw Alejandro</span>
+          <span class="vibe-chip">Santos Bravos</span>
+          <span class="vibe-chip">Rock alternativo · Pop rock · Rap rock (Cuarteto de Nos)</span>
+          <span class="vibe-chip">Reparto Cubano</span>
+          <span class="vibe-chip">Mariah Carey</span>
+          <span class="vibe-chip">KaraFun listo para cantar</span>
+          <span class="vibe-chip">¡Hasta tú puedes agregar más!</span>
+        </div>
+
+        <!-- ==================================================================
+             👇 ENLACE DE LA PLAYLIST COLABORATIVA EN SPOTIFY
+             Ya está conectada tu playlist real. Si quieres que el botón abra
+             con permiso directo para agregar canciones, reemplaza este enlace
+             por el enlace de "Invitar colaboradores" (?pt=...) de Spotify.
+             ================================================================== -->
+        <a
+          id="playlistBtn"
+          class="btn-primary"
+          href="https://open.spotify.com/playlist/07YlWsucgGu5zQvtKW03FU"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l11-2v12" />
+            <circle cx="6.5" cy="18" r="2.5" />
+            <circle cx="17.5" cy="16" r="2.5" />
+          </svg>
+          Abrir playlist y agregar canciones
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M9 7h8v8" />
+          </svg>
+        </a>
+
+        <hr class="playlist-divider" />
+
+        <div class="songs-header">
+          <h3>Lista sugerida para calentar motores</h3>
+          <button type="button" class="btn-copy" id="copySongsBtn">
+            <svg class="icon icon-sm" id="copyIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copyBtnText">Copiar lista</span>
+          </button>
+        </div>
+
+        <div class="song-groups">
+          <div class="song-group">
+            <h4 class="song-group-title">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+              </svg>
+              Navideñas y clásicos
+            </h4>
+            <ul class="song-list" data-copy-group="Navideñas y clásicos">
+              <li>
+                <span class="song-name">Mi Burrito Sabanero</span>
+                <span class="song-artist">Villancico clásico</span>
+              </li>
+              <li>
+                <span class="song-name">Feliz Navidad</span>
+                <span class="song-artist">José Feliciano</span>
+              </li>
+              <li>
+                <span class="song-name">All I Want for Christmas Is You</span>
+                <span class="song-artist">Mariah Carey</span>
+              </li>
+              <li>
+                <span class="song-name">Last Christmas</span>
+                <span class="song-artist">Wham!</span>
+              </li>
+              <li>
+                <span class="song-name">Tutaina</span>
+                <span class="song-artist">Villancico clásico</span>
+              </li>
+              <li>
+                <span class="song-name">Los Peces en el Río</span>
+                <span class="song-artist">Villancico clásico</span>
+              </li>
+              <li>
+                <span class="song-name">Campana Sobre Campana</span>
+                <span class="song-artist">Villancico clásico</span>
+              </li>
+              <li>
+                <span class="song-name">Noche de Paz</span>
+                <span class="song-artist">Villancico clásico</span>
+              </li>
+              <li>
+                <span class="song-name">El Año Viejo</span>
+                <span class="song-artist">Tony Camargo</span>
+              </li>
+              <li>
+                <span class="song-name">Cantares de Navidad</span>
+                <span class="song-artist">Billo's Caracas Boys</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="song-group is-dance">
+            <h4 class="song-group-title">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" />
+                <circle cx="12" cy="12" r="2.2" />
+              </svg>
+              Clásicos latinos y bailables
+            </h4>
+            <ul class="song-list" data-copy-group="Clásicos latinos y bailables">
+              <li>
+                <span class="song-name">Propuesta Indecente</span>
+                <span class="song-artist">Romeo Santos</span>
+              </li>
+              <li>
+                <span class="song-name">Eres Mía</span>
+                <span class="song-artist">Romeo Santos</span>
+              </li>
+              <li>
+                <span class="song-name">Obsesión</span>
+                <span class="song-artist">Aventura / Romeo Santos</span>
+              </li>
+              <li>
+                <span class="song-name">Hilito</span>
+                <span class="song-artist">Romeo Santos</span>
+              </li>
+              <li>
+                <span class="song-name">La Vida Es Un Carnaval</span>
+                <span class="song-artist">Celia Cruz</span>
+              </li>
+              <li>
+                <span class="song-name">Suavemente</span>
+                <span class="song-artist">Elvis Crespo</span>
+              </li>
+              <li>
+                <span class="song-name">Vivir Mi Vida</span>
+                <span class="song-artist">Marc Anthony</span>
+              </li>
+              <li>
+                <span class="song-name">Todo de Ti</span>
+                <span class="song-artist">Rauw Alejandro</span>
+              </li>
+              <li>
+                <span class="song-name">Color Esperanza</span>
+                <span class="song-artist">Diego Torres</span>
+              </li>
+              <li>
+                <span class="song-name">Mix Cumbia Peruana</span>
+                <span class="song-artist">Grupo 5 / Hermanos Yaipén</span>
+              </li>
+              <li>
+                <span class="song-name">Danza Kuduro</span>
+                <span class="song-artist">Don Omar</span>
+              </li>
+              <li>
+                <span class="song-name">Enamorado Tuyo</span>
+                <span class="song-artist">El Cuarteto de Nos</span>
+              </li>
+              <li>
+                <span class="song-name">Yendo a la Casa de Damián</span>
+                <span class="song-artist">El Cuarteto de Nos</span>
+              </li>
+              <li>
+                <span class="song-name">Mix Reparto Cubano</span>
+                <span class="song-artist">Bebeshito / Charly &amp; Johayron</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sticker divertido del hámster navideño asomándose en el borde inferior -->
+        <button type="button" class="sticker sticker-hamster" data-sparkle aria-label="Sticker navideño divertido con bastón de caramelo">
+          <img src="img/stickers/sticker-hamster.png" alt="" loading="lazy" decoding="async" />
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. GUÍA RÁPIDA DE USO
+         ====================================================================== -->
+    <section id="como-usar" class="section" aria-labelledby="titulo-guia">
+      <div class="section-header section-header-with-sticker" data-reveal>
+        <div>
+          <span class="section-eyebrow">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+            Para abuelos, tíos y primos
+          </span>
+          <h2 id="titulo-guia" class="section-title">Cómo usar esta página</h2>
+          <p class="section-subtitle">Cuatro pasos simples, sin cuentas ni apps que instalar.</p>
+        </div>
+
+        <div class="sticker-duo-inline">
+          <button type="button" class="sticker sticker-chibi" data-sparkle aria-label="Sticker navideño Nezuko">
+            <img src="img/stickers/sticker-nezuko.png" alt="" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="sticker sticker-chibi is-second" data-sparkle aria-label="Sticker navideño Tanjiro">
+            <img src="img/stickers/sticker-tanjiro.png" alt="" loading="lazy" decoding="async" />
+          </button>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-step" data-reveal style="--delay: 40ms;">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Abre desde WhatsApp</h3>
+            <p>Solo toca el enlace en el grupo familiar. Se abre directo en tu celular sin claves ni registros.</p>
+          </div>
+        </article>
+
+        <article class="guide-step" data-reveal style="--delay: 100ms;">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Toca los accesos rápidos</h3>
+            <p>Usa la barra de arriba para ir directo a Familias, Ropa, Itinerario, Juegos o Playlist.</p>
+          </div>
+        </article>
+
+        <article class="guide-step" data-reveal style="--delay: 160ms;">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Despliega los juegos</h3>
+            <p>Toca el nombre de cualquier juego para leer las reglas y vuelve a tocarlo para cerrarlo.</p>
+          </div>
+        </article>
+
+        <article class="guide-step" data-reveal style="--delay: 220ms;">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Entra a la playlist</h3>
+            <p>Toca el botón verde para escuchar la música de la noche o agregar tus canciones favoritas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PIE DE PÁGINA + DUPLA TIERNA DE SNOOPY Y TERNURÍN
+         ====================================================================== -->
+    <footer class="site-footer" data-reveal>
+      <div class="footer-stickers">
+        <button type="button" class="sticker sticker-snoopy" data-sparkle aria-label="Sticker navideño de Snoopy con regalo">
+          <img src="img/stickers/sticker-snoopy.png" alt="" loading="lazy" decoding="async" />
+        </button>
+        <button type="button" class="sticker sticker-ternurin-footer" data-sparkle aria-label="Sticker navideño arbolito tierno">
+          <img src="img/stickers/sticker-ternurin.png" alt="" loading="lazy" decoding="async" />
+        </button>
+      </div>
+      <p class="footer-sign">Feliz Navidad · Familia Duarte</p>
+      <p class="footer-note">Hecho con cariño para nuestra noche en casa de los abuelos.</p>
+      <a class="back-top" href="#inicio">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+        Volver arriba
+      </a>
+    </footer>
+  </main>
+
+  <!-- Visor ampliado de fotos (Lightbox) -->
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar foto">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6L6 18" />
+          <path d="M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Foto anterior">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Foto siguiente">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso accesible para confirmaciones -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lógica e interacciones -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
